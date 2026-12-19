@@ -59,9 +59,9 @@
   users.users."kittykat".home = "/data/kittykat";
   users.users."code-server".home = "/data/code-home";
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=1G
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "1G";
+  };
 
   imports = [
     ./services

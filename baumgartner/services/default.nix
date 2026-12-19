@@ -42,7 +42,7 @@
       protocol = "https";
       host = "fedi.tali.network";
       accounts-allow-custom-css = true;
-      media-remote-cache-days = 1;
+      media-remote-cache-duration = "24h";
       db-address = "/data/gotosocial/database.sqlite";
       port = 2370; # random
       bind-address = "0.0.0.0";
