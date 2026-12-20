@@ -9,7 +9,6 @@
   imports = [
     ./jellyfin.nix
     ./postgres.nix
-    ./wikijs.nix
     ./radicale.nix
     ./miniflux.nix
   ];

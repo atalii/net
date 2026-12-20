@@ -92,13 +92,6 @@ in
     virtualHosts."noumenal-experience.tali.network".extraConfig = ''
       reverse_proxy * localhost:9100
     '';
-    virtualHosts."wiki.tali.network".extraConfig = ''
-      rewrite /favicon.ico /static/art/favicons/tc-logo-green.ico
-      rewrite /_assets/favicons/android-chrome-192x192.png /static/art/favicons/tc-logo-green-192x192.png
-      rewrite /_assets/favicons/favicon-16x16.png /static/art/favicons/tc-logo-green-48x48.png
-
-      reverse_proxy * http://${baumgartner}:3000
-    '';
   };
 
   services.authelia.instances."tla" = {
@@ -126,21 +119,6 @@ in
 
       identity_providers.oidc = {
         clients = [
-          {
-            client_name = "Wiki JS";
-            client_id = "de8d6798-7c21-4c87-919f-d028d1ce9128";
-            client_secret = "$pbkdf2-sha512$310000$6YnVJghsYueaQAIts1VSqA$K0L0Q2X/3fekSAbD31e05inRrXb75myqoifMxhpebUrhYhxuGQcDo4K94kHJDRrbpv5Xf1OJ3hawFy0x3KEx.Q";
-            redirect_uris = [ "https://wiki.tali.network/login/26bee40e-bf8a-4c96-8240-6f84f261cc75/callback" ];
-
-            scopes = [
-              "openid"
-              "profile"
-              "email"
-            ];
-
-            userinfo_signed_response_alg = "none";
-            token_endpoint_auth_method = "client_secret_post";
-          }
           {
             client_name = "Miniflux";
             client_id = "6011ce6b-c1b6-4aa2-b9df-cc120ef3eb18";
