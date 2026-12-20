@@ -4,7 +4,6 @@
   home-manager.users.tali = {
 
     home.packages = with pkgs; [
-      gnomeExtensions.gsconnect
       yazi
       ibus
       zotero
@@ -24,23 +23,11 @@
       };
     };
 
-    dconf = {
-      enable = true;
-      settings = {
-        "org/gnome/desktop/default-applications/terminal" = {
-          exec = "ghostty";
-        };
-        "org/gnome/shell".enabled-extensions = [
-          "gsconnect@andyholmes.github.io"
-        ];
-      };
-    };
-
     programs.atuin.enable = true;
 
-    xsession.profileExtra = ''
-      export GTK_IM_MODULE="ibus"
-    '';
+    # xsession.profileExtra = ''
+    #   export GTK_IM_MODULE="ibus"
+    # '';
 
     home.file.".XCompose".text = ''
       include "%L"
