@@ -84,7 +84,7 @@
   services.prometheus = {
     enable = true;
 
-    retentionTime = "1y";
+    retentionTime = "3y";
 
     exporters.node = {
       enable = true;
