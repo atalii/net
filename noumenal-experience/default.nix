@@ -52,6 +52,23 @@ in
       };
     };
 
+    services.alloy.enable = true;
+    environment.etc."alloy/config.alloy".text = ''
+      loki.source.file "noumenal_experience_caddy_log" {
+        targets = [
+          {__path__ = "/var/log/caddy/default.log", "color" = "pink"},
+        ]
+        forward_to = [loki.write.baumgartner.receiver]
+        tail_from_end = true
+      }
+
+      loki.write "baumgartner" {
+        endpoint {
+          url = "http://100.64.0.1:3100/loki/api/v1/push"
+        }
+      }
+    '';
+
     systemd.services.caddy.environment."CADDY_ADMIN" = "100.108.104.117:2019";
     services.caddy = {
       enable = true;
@@ -61,6 +78,7 @@ in
           # We don't care much since this gets ingested into Loki.
           roll_size 10MiB
           roll_keep 2
+          mode 0644
         }
         format json
       '';
