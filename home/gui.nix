@@ -120,7 +120,7 @@
 
     google-chrome
 
-    gram
+    zed-editor
     wireguard-tools
   ];
 
