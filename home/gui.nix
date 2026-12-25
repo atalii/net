@@ -96,6 +96,7 @@
     haskell-language-server
     ghc
     cabal-install
+    cabal-gild
 
     ocaml
     ocamlPackages.ocaml-lsp
